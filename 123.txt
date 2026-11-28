@@ -567,15 +567,13 @@ for k, v in pairs(UTF8_UP_TO_LO) do UTF8_LO_TO_UP[v] = k end
 U.utf8_lower = function(s)
     if type(s) ~= "string" then return tostring(s or "") end
     s = string.lower(s)
-    return (s:gsub("[89][
-8-91]", function(c) return UTF8_UP_TO_LO[c] or c end))
+    return (s:gsub("[\208\209][\128-\191]", function(c) return UTF8_UP_TO_LO[c] or c end))
 end
 
 U.utf8_upper = function(s)
     if type(s) ~= "string" then return tostring(s or "") end
     s = string.upper(s)
-    return (s:gsub("[89][
-8-91]", function(c) return UTF8_LO_TO_UP[c] or c end))
+    return (s:gsub("[\208\209][\128-\191]", function(c) return UTF8_LO_TO_UP[c] or c end))
 end
 
 U.fmt_case = function(s)
